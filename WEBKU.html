@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triple B Advisory - Financial Consultancy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* TradingView Ticker */
+        .ticker-container {
+            width: 100%;
+            background: #1e1e1e;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 60px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 60px;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4a9eff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #4a9eff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1a1a2e;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: scale(1.05);
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-info p {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: #4a9eff;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TradingView Ticker Widget -->
+    <div class="ticker-container">
+        <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Triple B Advisory</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+        "symbols": [
+            {
+                "proName": "BITSTAMP:BTCUSD",
+                "title": "Bitcoin"
+            },
+            {
+                "proName": "BITSTAMP:ETHUSD",
+                "title": "Ethereum"
+            },
+            {
+                "description": "IHSG",
+                "proName": "IDX:COMPOSITE"
+            },
+            {
+                "description": "BBCA",
+                "proName": "IDX:BBCA"
+            },
+            {
+                "description": "BBRI",
+                "proName": "IDX:BBRI"
+            },
+            {
+                "description": "BMRI",
+                "proName": "IDX:BMRI"
+            },
+            {
+                "description": "BBNI",
+                "proName": "IDX:BBNI"
+            },
+            {
+                "description": "ASII",
+                "proName": "IDX:ASII"
+            },
+            {
+                "description": "TLKM",
+                "proName": "IDX:TLKM"
+            },
+            {
+                "description": "USD/IDR",
+                "proName": "FX_IDC:USDIDR"
+            }
+        ],
+        "showSymbolLogo": true,
+        "isTransparent": false,
+        "displayMode": "adaptive",
+        "colorTheme": "dark",
+        "locale": "id"
+    }
+    </script>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome To Triple B Advisory</h1>
+            <p class="hero-subtitle">Jakarta-Based Financial Consultancy</p>
+            <p>Triple B Advisory is a renowned financial consultancy firm with expertise in corporate actions, capital markets, restructuring, and fundraising services. Led by experienced professionals with over 20 years in the industry.</p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <h2>Our Track Record</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>$5.5B</h3>
+                <p>Transaction Value</p>
+            </div>
+            <div class="stat-item">
+                <h3>93%</h3>
+                <p>Success Rate in PKPU</p>
+            </div>
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>2015</h3>
+                <p>Established</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>Who We Are</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+            Triple B Advisory, established in 2015, is a Jakarta-based financial consultancy specializing in M&A, restructuring, and capital markets. With over 25 years of industry experience, the firm has managed transactions totaling nearly USD 5.5 billion and maintains a 93% success rate in PKPU cases.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: white;">
+        <h2>Our Services</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem;">
+            Strategic financial solutions that turn complex challenges into real opportunities.
+        </p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>💼 M&A Advisory</h3>
+                <p>Expert guidance through mergers and acquisitions, ensuring optimal deal structuring and execution for maximum value creation.</p>
+            </div>
+            <div class="service-card">
+                <h3>🔄 Corporate Restructuring</h3>
+                <p>Comprehensive restructuring solutions to optimize operations, reduce debt, and restore financial health.</p>
+            </div>
+            <div class="service-card">
+                <h3>📈 Capital Markets</h3>
+                <p>Strategic capital raising through IPOs, bonds, and other capital market instruments to fuel business growth.</p>
+            </div>
+            <div class="service-card">
+                <h3>💰 Fundraising Services</h3>
+                <p>Connecting businesses with the right investors and structuring deals that align with strategic objectives.</p>
+            </div>
+            <div class="service-card">
+                <h3>🏛️ PKPU & Bankruptcy</h3>
+                <p>Specialized expertise in navigating complex insolvency proceedings with a 93% success rate.</p>
+            </div>
+            <div class="service-card">
+                <h3>🎯 Strategic Advisory</h3>
+                <p>High-level strategic consulting to help businesses navigate complex financial landscapes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <h2>Our Team</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem;">
+            Led by elite professionals with decades of experience in banking, finance, and investment sectors.
+        </p>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo">👔</div>
+                <div class="team-info">
+                    <h3>Noprian Fadli, S.T., M.M.</h3>
+                    <p>CEO & Founder</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">⚖️</div>
+                <div class="team-info">
+                    <h3>Dr. Hamonangan Syahdan Hutabarat</h3>
+                    <p>Senior Partner</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">🎓</div>
+                <div class="team-info">
+                    <h3>Nicolas Sahrial Rasjid, BBA., MBA.</h3>
+                    <p>Senior Partner</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">💼</div>
+                <div class="team-info">
+                    <h3>Agustin Widyawati S.E., MBA., CFP®</h3>
+                    <p>Senior Partner</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">📊</div>
+                <div class="team-info">
+                    <h3>Nuzwan Gufron S.T., M.M.</h3>
+                    <p>Senior Partner</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">💹</div>
+                <div class="team-info">
+                    <h3>Eko S.E., M.M., FMVA®</h3>
+                    <p>Managing Partner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+        <h2 style="color: white;">What Are You Waiting For?</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+            We would love to learn more about your business and explore potential opportunities for cooperation and funding.
+        </p>
+        <button class="cta-button">Contact Us Today</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Triple B Advisory. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
